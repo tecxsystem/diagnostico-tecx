@@ -761,6 +761,16 @@
     </div>
 
     <div style="height: 20px"></div>
+    <!-- Download PDF do diagnóstico -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;text-align:center">
+      <div style="font-size:13px;color:var(--fg2);margin-bottom:12px;line-height:1.5">
+        📄 <strong style="color:var(--fg)">Leve seu diagnóstico</strong> — baixe o relatório completo com os dados da sua operação e o guia de estruturação comercial por nicho.
+      </div>
+      <button onclick="baixarDiagnosticoPDF()" id="btn-download-pdf" style="display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:12px 24px;border-radius:8px;background:transparent;color:var(--gold);border:1.5px solid rgba(200,164,74,.4);transition:background .2s,transform .15s;width:100%">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar diagnóstico em PDF
+      </button>
+    </div>
     <a href="https://wa.me/5511999999999?text=Quero+conhecer+a+TECX+Systems" target="_blank" class="btn-primary">
       Falar com especialista →
     </a>
@@ -1203,6 +1213,91 @@ async function requestCall() {
     status.textContent = '⚠️ Não foi possível iniciar a ligação agora. Entre em contato via WhatsApp para agendar uma demonstração ao vivo.';
     status.classList.add('show', 'error');
   }
+}
+
+function baixarDiagnosticoPDF() {
+  const btn = document.getElementById('btn-download-pdf');
+  if (btn) { btn.textContent = 'Gerando PDF...'; btn.disabled = true; }
+  const nome = (document.getElementById('nome') || {}).value || 'Lead';
+  const nicho = (window.state && state.nicheLabel) ? state.nicheLabel : '';
+  const vals = {
+    perda: (document.getElementById('res-perda') || {}).textContent || '-',
+    leads: (document.getElementById('res-leads') || {}).textContent || '-',
+    mql: (document.getElementById('res-mql') || {}).textContent || '-',
+    sql: (document.getElementById('res-sql') || {}).textContent || '-',
+    cpl: (document.getElementById('res-cpl') || {}).textContent || '-',
+    demora: (document.getElementById('res-demora') || {}).textContent || '-',
+    followup: (document.getElementById('res-followup') || {}).textContent || '-',
+    custo: (document.getElementById('res-custo') || {}).textContent || '-',
+    recuperacao: (document.getElementById('res-recuperacao') || {}).textContent || '-',
+  };
+  if (window.jspdf) { _gerarPDF(nome, nicho, vals, btn); return; }
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload = () => _gerarPDF(nome, nicho, vals, btn);
+  s.onerror = () => { if (btn) { btn.textContent = 'Baixar diagnóstico em PDF'; btn.disabled = false; } alert('Erro ao carregar biblioteca PDF.'); };
+  document.head.appendChild(s);
+}
+function _gerarPDF(nome, nicho, vals, btn) {
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const W = 210, H = 297;
+    doc.setFillColor(14, 17, 20); doc.rect(0, 0, W, H, 'F');
+    doc.setDrawColor(200, 164, 74); doc.setLineWidth(0.5); doc.line(0, 2, W, 2);
+    doc.setTextColor(200, 164, 74); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+    doc.text('TECX SYSTEMS', W/2, 30, {align:'center'});
+    doc.setTextColor(255,255,255); doc.setFontSize(26);
+    doc.text('DIAGNÓSTICO', W/2, 55, {align:'center'});
+    doc.setFontSize(18); doc.setTextColor(200,164,74);
+    doc.text('COMERCIAL', W/2, 68, {align:'center'});
+    if (nicho) { doc.setFontSize(12); doc.setTextColor(180,180,180); doc.text('Nicho: '+nicho, W/2, 85, {align:'center'}); }
+    doc.setFontSize(13); doc.setTextColor(255,255,255); doc.text(nome, W/2, 100, {align:'center'});
+    doc.addPage();
+    doc.setFillColor(14,17,20); doc.rect(0,0,W,H,'F');
+    doc.setTextColor(200,164,74); doc.setFontSize(14); doc.setFont('helvetica','bold');
+    doc.text('RESULTADOS DO DIAGNÓSTICO', 20, 25);
+    doc.setDrawColor(200,164,74); doc.setLineWidth(0.3); doc.line(20,29,W-20,29);
+    const items = [
+      ['Receita perdida/mês',vals.perda],['Leads/mês',vals.leads],
+      ['MQL',vals.mql],['SQL',vals.sql],['CPL',vals.cpl],
+      ['Tempo de resposta',vals.demora],['Follow-ups',vals.followup],
+      ['Custo prospecção',vals.custo],['Potencial recuperação',vals.recuperacao]
+    ];
+    let y=45;
+    items.forEach(([label,value],i)=>{
+      doc.setFillColor(i%2===0?20:25,i%2===0?24:29,i%2===0?28:34);
+      doc.rect(18,y-5,W-36,12,'F');
+      doc.setTextColor(160,160,160); doc.setFontSize(9); doc.setFont('helvetica','normal');
+      doc.text(label,24,y+2);
+      doc.setTextColor(200,164,74); doc.setFontSize(11); doc.setFont('helvetica','bold');
+      doc.text(String(value),W-24,y+2,{align:'right'}); y+=14;
+    });
+    doc.addPage();
+    doc.setFillColor(14,17,20); doc.rect(0,0,W,H,'F');
+    doc.setTextColor(200,164,74); doc.setFontSize(14); doc.setFont('helvetica','bold');
+    doc.text('PRÓXIMOS PASSOS', 20, 25);
+    doc.setDrawColor(200,164,74); doc.line(20,29,W-20,29);
+    const steps=[
+      ['1. SDR dedicado','Resposta em até 5 minutos após o lead chegar.'],
+      ['2. Script BANT','Budget, Authority, Need, Timeline para qualificação rápida.'],
+      ['3. Follow-up automatizado','Sequências de e-mail e WhatsApp para leads sem resposta.'],
+      ['4. CRM','Registre interações e defina etapas claras no pipeline.'],
+      ['5. Métricas semanais','Revise conversões e ajuste abordagem por nicho.'],
+    ];
+    let sy=45;
+    steps.forEach(([title,desc])=>{
+      doc.setTextColor(200,164,74); doc.setFontSize(11); doc.setFont('helvetica','bold');
+      doc.text(title,20,sy); sy+=7;
+      doc.setTextColor(200,200,200); doc.setFontSize(9); doc.setFont('helvetica','normal');
+      const lines=doc.splitTextToSize(desc,W-40);
+      doc.text(lines,20,sy); sy+=lines.length*5+10;
+    });
+    doc.setTextColor(100,100,100); doc.setFontSize(8);
+    doc.text('tecxsystems.com | '+new Date().toLocaleDateString('pt-BR'),W/2,H-10,{align:'center'});
+    doc.save('diagnostico-tecx-'+nome.toLowerCase().replace(/\s+/g,'-')+'.pdf');
+  } catch(e) { alert('Erro: '+e.message); }
+  finally { if(btn){btn.textContent='Baixar diagnóstico em PDF';btn.disabled=false;} }
 }
 </script>
 </body>
