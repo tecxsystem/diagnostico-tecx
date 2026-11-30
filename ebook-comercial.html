@@ -407,6 +407,7 @@ function gerarEbook() {
   [btn1, btn2].forEach(b => { if(b){ b.disabled = true; b.innerHTML = '<span class="spinner"></span> Gerando PDF...'; }});
 
   function gerarComJsPDF() {
+    try {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
@@ -591,7 +592,7 @@ function gerarEbook() {
     });
 
     y += 10;
-    addText('⚠️ Regra de ouro: o lead que não respondeu não é lead perdido — é lead que ainda não recebeu a mensagem certa, no canal certo, no momento certo.', { size: 9.5, color: gold, lineH: 6 }); y += 8;
+    addText('Regra de ouro: o lead que nao respondeu nao e lead perdido - e lead que ainda nao recebeu a mensagem certa, no canal certo, no momento certo.', { size: 9.5, color: gold, lineH: 6 }); y += 8;
 
     // ── PÁG 5: IA NO COMERCIAL ──
     doc.addPage();
@@ -605,18 +606,18 @@ function gerarEbook() {
     addText('Inteligência Artificial não é ficção científica para o comercial. É uma vantagem competitiva real que empresas de todos os tamanhos já estão usando.', { size: 10, color: gray, lineH: 6 }); y += 10;
 
     const beneficios = [
-      { icon: '⚡', t: 'Atendimento imediato 24/7', d: 'Resposta em segundos, qualquer horário. O lead quente não espera.' },
-      { icon: '🎯', t: 'Qualificação automática', d: 'A IA filtra leads por perfil antes de chegar ao time humano.' },
-      { icon: '📋', t: 'Registro automático no CRM', d: 'Nenhum lead perdido por falta de anotação ou follow-up manual.' },
-      { icon: '📞', t: 'Ligações outbound com IA de voz', d: 'Agentes de voz que qualificam e agendam em escala, sem SDR humano.' },
-      { icon: '📊', t: 'Relatórios e diagnósticos', d: 'Métricas em tempo real: taxa de resposta, conversão, perda por etapa.' },
+      { num: '01', t: 'Atendimento imediato 24/7', d: 'Resposta em segundos, qualquer horario. O lead quente nao espera.' },
+      { num: '02', t: 'Qualificacao automatica', d: 'A IA filtra leads por perfil antes de chegar ao time humano.' },
+      { num: '03', t: 'Registro automatico no CRM', d: 'Nenhum lead perdido por falta de anotacao ou follow-up manual.' },
+      { num: '04', t: 'Ligacoes outbound com IA de voz', d: 'Agentes de voz que qualificam e agendam em escala, sem SDR humano.' },
+      { num: '05', t: 'Relatorios e diagnosticos', d: 'Metricas em tempo real: taxa de resposta, conversao, perda por etapa.' },
     ];
 
     beneficios.forEach((b, i) => {
       checkY(26);
       doc.setFillColor(...dark2); doc.roundedRect(margin, y, contentW, 20, 3, 3, 'F');
-      doc.setFontSize(14); doc.setTextColor(...light);
-      doc.text(b.icon, margin + 6, y + 13);
+      doc.setFontSize(12); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+      doc.text(b.num, margin + 6, y + 13);
       doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(...light);
       doc.text(b.t, margin + 22, y + 8);
       doc.setFontSize(8.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(...gray);
@@ -655,6 +656,10 @@ function gerarEbook() {
         b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar e-book gratuito';
       }
     });
+    } catch(err) {
+      console.error('Erro PDF ebook:', err);
+      [btn1, btn2].forEach(b => { if(b){ b.disabled = false; b.innerHTML = '&#9888; Erro ao gerar PDF. Tente novamente.'; }});
+    }
   }
 
   if (window.jspdf) {
