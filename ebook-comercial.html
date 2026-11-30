@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>E-book Gratuito â€” EstruturaÃ§Ã£o Comercial por Nicho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a26;
+  --fg: #f0f0f8;
+  --fg2: #9898b8;
+  --gold: #c8a44a;
+  --gold2: #e0bb6a;
+  --gold-dim: rgba(200,164,74,.10);
+  --gold-dim2: rgba(200,164,74,.22);
+  --border: rgba(255,255,255,.08);
+  --radius: 14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  line-height:1.6;
+  min-height:100vh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* â”€â”€ HERO â”€â”€ */
+.hero{
+  max-width:640px;margin:0 auto;
+  padding:48px 0 32px;
+  text-align:center;
+}
+.badge{
+  display:inline-block;
+  font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;
+  color:var(--gold);
+  background:var(--gold-dim);
+  border:1px solid var(--gold-dim2);
+  border-radius:40px;
+  padding:5px 14px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(26px,6vw,42px);
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin-bottom:16px;
+  text-wrap:balance;
+}
+.hero h1 span{color:var(--gold)}
+.hero .subtitle{
+  font-size:16px;
+  color:var(--fg2);
+  line-height:1.65;
+  max-width:480px;
+  margin:0 auto 32px;
+}
+
+/* â”€â”€ BOOK MOCK â”€â”€ */
+.book-wrap{
+  position:relative;
+  display:inline-block;
+  margin-bottom:32px;
+}
+.book-cover{
+  width:220px;
+  background:linear-gradient(135deg,#1a1a2e 0%,#0d0d1a 100%);
+  border:1px solid var(--gold-dim2);
+  border-radius:4px 12px 12px 4px;
+  padding:28px 24px;
+  text-align:left;
+  box-shadow:
+    -4px 4px 0 rgba(0,0,0,.5),
+    0 20px 60px rgba(200,164,74,.15),
+    0 4px 20px rgba(0,0,0,.6);
+  position:relative;
+  display:inline-block;
+}
+.book-cover::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:12px;
+  background:linear-gradient(90deg,rgba(200,164,74,.5),rgba(200,164,74,.15));
+  border-radius:4px 0 0 4px;
+}
+.book-cover .bc-label{
+  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.book-cover .bc-title{
+  font-size:17px;font-weight:800;line-height:1.25;
+  color:var(--fg);
+  margin-bottom:8px;
+}
+.book-cover .bc-sub{
+  font-size:11px;color:var(--fg2);line-height:1.4;
+  margin-bottom:20px;
+}
+.book-cover .bc-logo{
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.book-pages{
+  position:absolute;
+  right:-8px;top:4px;bottom:4px;
+  width:10px;
+  background:repeating-linear-gradient(
+    to bottom,
+    #e8e0d0 0px,#e8e0d0 2px,
+    #d0c8b8 2px,#d0c8b8 3px
+  );
+  border-radius:0 2px 2px 0;
+}
+
+/* â”€â”€ DOWNLOAD BUTTON â”€â”€ */
+.btn-download{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);
+  color:#0a0a0f;
+  font-family:inherit;font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  padding:16px 36px;border-radius:10px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 24px rgba(200,164,74,.35);
+  text-decoration:none;
+}
+.btn-download:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,164,74,.45)}
+.btn-download:active{transform:translateY(0)}
+.btn-download:disabled{opacity:.6;cursor:wait;transform:none}
+
+.btn-secondary-link{
+  display:inline-block;
+  font-size:13px;color:var(--fg2);
+  margin-top:14px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  background:none;border:none;font-family:inherit;
+  transition:color .2s;
+}
+.btn-secondary-link:hover{color:var(--fg)}
+
+/* â”€â”€ CONTENT SECTIONS â”€â”€ */
+.section{
+  max-width:640px;margin:0 auto;
+  padding:0 0 40px;
+}
+.section-title{
+  font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+
+/* â”€â”€ WHAT'S INSIDE â”€â”€ */
+.chapters{display:flex;flex-direction:column;gap:10px}
+.chapter{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.ch-num{
+  flex-shrink:0;
+  width:32px;height:32px;
+  background:var(--gold-dim);
+  border:1px solid var(--gold-dim2);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--gold);
+}
+.ch-body{flex:1}
+.ch-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.ch-desc{font-size:12px;color:var(--fg2);line-height:1.5}
+
+/* â”€â”€ NICHES â”€â”€ */
+.niches{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:8px;
+}
+.niche-tag{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.niche-icon{font-size:18px}
+
+/* â”€â”€ TESTIMONIAL â”€â”€ */
+.testimonial{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:16px 18px;
+  margin-bottom:10px;
+}
+.t-text{font-size:14px;line-height:1.6;color:var(--fg);margin-bottom:8px}
+.t-author{font-size:12px;color:var(--gold);font-weight:700}
+
+/* â”€â”€ CTA BOTTOM â”€â”€ */
+.cta-bottom{
+  max-width:640px;margin:0 auto;
+  background:var(--gold-dim);
+  border:1px solid var(--gold-dim2);
+  border-radius:var(--radius);
+  padding:32px 24px;
+  text-align:center;
+  margin-bottom:48px;
+}
+.cta-bottom h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.cta-bottom p{font-size:14px;color:var(--fg2);margin-bottom:24px;line-height:1.6}
+
+/* â”€â”€ FOOTER â”€â”€ */
+footer{
+  text-align:center;
+  font-size:12px;color:var(--fg2);
+  padding:20px 0 32px;
+  border-top:1px solid var(--border);
+  max-width:640px;margin:0 auto;
+}
+
+/* â”€â”€ DIVIDER â”€â”€ */
+.divider{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:32px 0;
+}
+
+/* â”€â”€ SPINNER â”€â”€ */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{
+  display:inline-block;
+  width:16px;height:16px;
+  border:2px solid rgba(10,10,15,.3);
+  border-top-color:#0a0a0f;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+/* â”€â”€ BACK LINK â”€â”€ */
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--fg2);
+  text-decoration:none;
+  margin-bottom:28px;
+  transition:color .2s;
+}
+.back-link:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+
+<div style="max-width:640px;margin:0 auto;padding:24px 0 0">
+  <a href="/" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Voltar ao diagnÃ³stico
+  </a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">ğŸ“˜ E-book gratuito â€” TECX Systems</div>
+  <h1>EstruturaÃ§Ã£o Comercial<br><span>por Nicho</span></h1>
+  <p class="subtitle">
+    O guia prÃ¡tico para clÃ­nicas, escritÃ³rios, imobiliÃ¡rias, contabilidades e hotÃ©is que querem um comercial que fecha â€” sem depender de sorte ou volume.
+  </p>
+
+  <!-- Book mock -->
+  <div class="book-wrap">
+    <div class="book-cover">
+      <div class="bc-label">TECX Systems Â· NeuroSales IA</div>
+      <div class="bc-title">EstruturaÃ§Ã£o<br>Comercial<br>por Nicho</div>
+      <div class="bc-sub">Os 3 pilares que<br>todo comercial<br>eficiente precisa</div>
+      <div class="bc-logo">tecxsystems.com</div>
+    </div>
+    <div class="book-pages"></div>
+  </div>
+
+  <br>
+  <button class="btn-download" id="btn-download" onclick="gerarEbook()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Baixar e-book gratuito
+  </button>
+  <br>
+  <a href="https://wa.me/5511947230590?text=Quero+conhecer+a+TECX+Systems" target="_blank" class="btn-secondary-link">
+    Prefiro falar com um especialista â†’
+  </a>
+</div>
+
+<!-- O QUE VOCÃŠ VAI APRENDER -->
+<div class="section">
+  <div class="section-title">O que vocÃª vai aprender</div>
+  <div class="chapters">
+    <div class="chapter">
+      <div class="ch-num">01</div>
+      <div class="ch-body">
+        <div class="ch-title">CaptaÃ§Ã£o qualificada</div>
+        <div class="ch-desc">Canal certo, mensagem certa, para a pessoa certa. O primeiro filtro que salva o tempo do time e multiplica a taxa de conversÃ£o.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">02</div>
+      <div class="ch-body">
+        <div class="ch-title">CadÃªncia de ativaÃ§Ã£o</div>
+        <div class="ch-desc">A maioria das vendas fecha entre o 4Âº e o 7Âº contato. VocÃª tem um processo ou tem esperanÃ§a? Aprenda a cadÃªncia que nÃ£o deixa lead esfriar.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">03</div>
+      <div class="ch-body">
+        <div class="ch-title">Fechamento e retenÃ§Ã£o</div>
+        <div class="ch-desc">Clientes retidos custam 5x menos que novos leads. O comercial nÃ£o termina na assinatura â€” comeÃ§a aÃ­.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">04</div>
+      <div class="ch-body">
+        <div class="ch-title">CadÃªncia de follow-up recomendada</div>
+        <div class="ch-desc">D+0 atÃ© D+30: o cronograma exato de contatos por canal (WhatsApp, ligaÃ§Ã£o, e-mail) para cada etapa da jornada.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">05</div>
+      <div class="ch-body">
+        <div class="ch-title">IA no comercial â€” por onde comeÃ§ar</div>
+        <div class="ch-desc">Como usar inteligÃªncia artificial para atender 24h, qualificar leads e nunca deixar uma oportunidade escapar â€” sem precisar contratar mais gente.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="max-width:640px;margin:0 auto 32px">
+
+<!-- NICHOS -->
+<div class="section">
+  <div class="section-title">Feito para o seu segmento</div>
+  <div class="niches">
+    <div class="niche-tag"><span class="niche-icon">ğŸ¥</span>ClÃ­nicas</div>
+    <div class="niche-tag"><span class="niche-icon">âš–ï¸</span>Advocacia</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ </span>ImobiliÃ¡rias</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ“Š</span>Contabilidade</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ¨</span>HotÃ©is</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ“</span>EducaÃ§Ã£o</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ—ï¸</span>ConstruÃ§Ã£o</div>
+    <div class="niche-tag"><span class="niche-icon">ğŸ’¼</span>Consultorias</div>
+  </div>
+</div>
+
+<hr class="divider" style="max-width:640px;margin:0 auto 32px">
+
+<!-- DEPOIMENTOS -->
+<div class="section">
+  <div class="section-title">Quem jÃ¡ aplicou</div>
+  <div class="testimonial">
+    <div class="t-text">"Em 30 dias, triplicamos o volume de leads qualificados e cortamos pela metade o tempo de resposta. O comercial virou um processo, nÃ£o uma loteria."</div>
+    <div class="t-author">â€” Diretor Comercial, ClÃ­nica OdontolÃ³gica Â· SP</div>
+  </div>
+  <div class="testimonial">
+    <div class="t-text">"Antes, perdÃ­amos leads por demora no primeiro contato. Com a estrutura e a IA da TECX, o atendimento Ã© imediato, 24 horas por dia."</div>
+    <div class="t-author">â€” SÃ³cio, EscritÃ³rio de Advocacia Â· MG</div>
+  </div>
+</div>
+
+<!-- CTA BOTTOM -->
+<div class="cta-bottom">
+  <h2>Pronto para transformar seu comercial?</h2>
+  <p>Baixe o e-book gratuito e, se quiser implementar com IA de verdade, fale com um especialista TECX.</p>
+  <button class="btn-download" onclick="gerarEbook()" id="btn-download2">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Baixar e-book gratuito
+  </button>
+  <br><br>
+  <a href="https://wa.me/5511947230590?text=Quero+implementar+IA+comercial+na+minha+empresa" target="_blank" class="btn-download" style="background:transparent;color:var(--gold);border:1.5px solid var(--gold-dim2);box-shadow:none;text-decoration:none">
+    Falar com especialista â†’
+  </a>
+</div>
+
+<footer>
+  TECX Systems Â· NeuroSales IA Â· tecxsystems.com Â· CNPJ 68.032.651/0001-05<br>
+  <span style="color:var(--fg2)">Â© 2026 TECX Systems. Todos os direitos reservados.</span>
+</footer>
+
+<script>
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+//  GERAÃ‡ÃƒO DO PDF DO E-BOOK
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function gerarEbook() {
+  const btn1 = document.getElementById('btn-download');
+  const btn2 = document.getElementById('btn-download2');
+  [btn1, btn2].forEach(b => { if(b){ b.disabled = true; b.innerHTML = '<span class="spinner"></span> Gerando PDF...'; }});
+
+  function gerarComJsPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    const W = 210;
+    const margin = 18;
+    const contentW = W - margin * 2;
+    let y = 0;
+
+    const gold   = [200, 164, 74];
+    const dark   = [10, 10, 15];
+    const dark2  = [18, 18, 26];
+    const gray   = [152, 152, 184];
+    const light  = [240, 240, 248];
+
+    function checkY(needed) {
+      if (y + needed > 278) { doc.addPage(); y = margin; }
+    }
+
+    function addText(text, opts = {}) {
+      const { size = 10, color = light, bold = false, align = 'left', maxW = contentW, lineH = 6 } = opts;
+      doc.setFontSize(size);
+      doc.setTextColor(...color);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      const lines = doc.splitTextToSize(text, maxW);
+      checkY(lines.length * lineH + 2);
+      doc.text(lines, align === 'center' ? W / 2 : margin, y, { align });
+      y += lines.length * lineH;
+    }
+
+    // â”€â”€ CAPA â”€â”€
+    doc.setFillColor(...dark);
+    doc.rect(0, 0, W, 297, 'F');
+    doc.setFillColor(...gold);
+    doc.rect(0, 0, 4, 297, 'F');
+
+    y = 50;
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('E-BOOK GRATUITO Â· TECX SYSTEMS Â· NEUROSALES IA', margin, y);
+    y += 14;
+
+    doc.setFontSize(32); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+    const titleLines = doc.splitTextToSize('EstruturaÃ§Ã£o Comercial por Nicho', contentW);
+    doc.text(titleLines, margin, y);
+    y += titleLines.length * 12;
+
+    doc.setFontSize(14); doc.setTextColor(...gold); doc.setFont('helvetica', 'normal');
+    doc.text('Os 3 pilares de qualquer comercial eficiente,', margin, y); y += 7;
+    doc.text('independente do segmento.', margin, y); y += 20;
+
+    doc.setFontSize(10); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+    doc.text('Para: ClÃ­nicas Â· EscritÃ³rios Â· ImobiliÃ¡rias Â· Contabilidades Â· HotÃ©is', margin, y); y += 7;
+    doc.text('diagnostico.tecxsystems.com', margin, y);
+
+    // RodapÃ© capa
+    doc.setFillColor(...dark2);
+    doc.rect(0, 270, W, 27, 'F');
+    doc.setFontSize(9); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('TECX SYSTEMS', margin, 283);
+    doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+    doc.text('tecxsystems.com Â· CNPJ 68.032.651/0001-05', margin, 290);
+
+    // â”€â”€ PÃG 2: APRESENTAÃ‡ÃƒO â”€â”€
+    doc.addPage();
+    doc.setFillColor(...dark); doc.rect(0, 0, W, 297, 'F');
+    doc.setFillColor(...gold); doc.rect(0, 0, 4, 297, 'F');
+    y = margin;
+
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('APRESENTAÃ‡ÃƒO', margin, y); y += 10;
+    addText('Por que seu comercial nÃ£o estÃ¡ fechando?', { size: 20, bold: true, lineH: 9 }); y += 6;
+
+    addText('A maioria das empresas perde entre 40% e 70% das oportunidades geradas â€” nÃ£o por falta de produto, nÃ£o por preÃ§o, mas por falhas no processo comercial.', { size: 10, color: gray, lineH: 6 }); y += 4;
+    addText('Demora no primeiro contato. Sem follow-up estruturado. Sem cadÃªncia definida. O lead esfria, vai para o concorrente, e o time acha que "o mercado estÃ¡ difÃ­cil".', { size: 10, color: gray, lineH: 6 }); y += 8;
+
+    addText('Este e-book foi criado para mudar isso.', { size: 12, bold: true, lineH: 7 }); y += 4;
+    addText('Com a metodologia NeuroSales IA da TECX Systems, vocÃª vai entender como estruturar um comercial que funciona como um sistema â€” previsÃ­vel, escalÃ¡vel e eficiente.', { size: 10, color: gray, lineH: 6 }); y += 10;
+
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('O QUE VOCÃŠ VAI ENCONTRAR NESTE GUIA', margin, y); y += 7;
+
+    const indice = [
+      '01 Â· Os 3 pilares do comercial eficiente',
+      '02 Â· CaptaÃ§Ã£o qualificada por nicho',
+      '03 Â· CadÃªncia de ativaÃ§Ã£o â€” do D+0 ao D+30',
+      '04 Â· Fechamento e retenÃ§Ã£o de clientes',
+      '05 Â· IA no comercial â€” por onde comeÃ§ar',
+    ];
+    indice.forEach((item, i) => {
+      checkY(10);
+      if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y - 2, contentW, 9, 'F'); }
+      doc.setFontSize(10); doc.setTextColor(...light); doc.setFont('helvetica', 'normal');
+      doc.text(item, margin + 4, y + 4.5);
+      y += 10;
+    });
+
+    // â”€â”€ PÃG 3: OS 3 PILARES â”€â”€
+    doc.addPage();
+    doc.setFillColor(...dark); doc.rect(0, 0, W, 297, 'F');
+    doc.setFillColor(...gold); doc.rect(0, 0, 4, 297, 'F');
+    y = margin;
+
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('CAPÃTULO 01 Â· OS 3 PILARES', margin, y); y += 10;
+    addText('Os 3 Pilares de Qualquer Comercial Eficiente', { size: 18, bold: true, lineH: 8 }); y += 6;
+    addText('Independente do segmento, todo comercial que fecha de forma consistente Ã© construÃ­do sobre trÃªs fundamentos. Sem eles, qualquer tÃ¡tica Ã© remendo.', { size: 10, color: gray, lineH: 6 }); y += 10;
+
+    const pilares = [
+      {
+        n: '01', t: 'CaptaÃ§Ã£o qualificada',
+        d: 'Canal certo, mensagem certa, para a pessoa certa. O primeiro filtro que salva o tempo do time e multiplica a taxa de conversÃ£o.\n\nA maioria das empresas gera volume e chama de qualidade. Lead qualificado tem problema real, orÃ§amento e autoridade de decisÃ£o. Sem isso, vocÃª estÃ¡ enchendo o funil de burocracia.'
+      },
+      {
+        n: '02', t: 'CadÃªncia de ativaÃ§Ã£o',
+        d: 'A cadÃªncia define se o lead vai converter ou esfriar. A maioria das vendas fecha entre o 4Âº e o 7Âº contato â€” e a maioria dos times desiste no 2Âº.\n\nEstruturar a cadÃªncia significa definir: qual canal, qual mensagem, em qual momento. NÃ£o Ã© insistÃªncia â€” ã)¤½¹Í¥ÍÓ©¹¥„¸œ(€€€€€ô°(€€€€€ì(€€€€€€€¸è€œÀÌœ°Ğè€•¡…µ•¹Ñ¼”É•Ñ•»Ÿ¼œ°(€€€€€€€è€±¥•¹Ñ•ÌÉ•Ñ¥‘½ÌÕÍÑ…´€Õàµ•¹½ÌÅÕ”¹½Ù½Ì±•…‘Ì¸<½µ•É¥…°»¼Ñ•Éµ¥¹„¹„…ÍÍ¥¹…ÑÕÉ„ƒŠP½µ—„‡´¹q¹q¹U´ÁÉ½•ÍÍ¼‘”½¹‰½…É‘¥¹œ•™¥¥•¹Ñ””Õ´…½µÁ…¹¡…µ•¹Ñ¼ÃÍÌµÙ•¹‘„•ÍÑÉÕÑÕÉ…‘¼ÑÉ…¹Í™½Éµ…´±¥•¹Ñ•Ì•´ÁÉ½µ½Ñ½É•Ì…Ñ¥Ù½Ì‘„ÍÕ„•µÁÉ•Í„¸œ(€€€€€ô(€€€tì((€€€Á¥±…É•Ì¹™½É… ¡À€ôøì(€€€€€¡•­d ÔÀ¤ì(€€€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬È¤ì(€€€€€‘½Œ¹É½Õ¹‘•‘I•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ĞĞ°€Ì°€Ì°€œ¤ì(€€€€€‘½Œ¹Í•ÑÉ…İ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ1¥¹•]¥‘Ñ  À¸Ğ¤ì(€€€€€‘½Œ¹É½Õ¹‘•‘I•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ĞĞ°€Ì°€Ì°€Lœ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” Äà¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡À¹¸°µ…É¥¸€¬€Ø°ä€¬€ÄĞ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ÄÈ¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹±¥¡Ğ¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡À¹Ğ°µ…É¥¸€¬€ÈĞ°ä€¬€ÄÀ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” à¸Ô¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹É…ä¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€¹½Éµ…°œ¤ì(€€€€€½¹ÍĞ‘°€ô‘½Œ¹ÍÁ±¥ÑQ•áÑQ½M¥é”¡À¹°½¹Ñ•¹Ñ\€´€Èà¤ì(€€€€€‘½Œ¹Ñ•áĞ¡‘°¹Í±¥” À°€Ğ¤°µ…É¥¸€¬€ÈĞ°ä€¬€Äà¤ì(€€€€€ä€¬ô€ÔÀì(€€€ô¤ì((€€€€¼¼ƒŠRŠR C€Ğè)9%ƒŠRŠR (€€€‘½Œ¹…‘‘A…” ¤ì(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬¤ì‘½Œ¹É•Ğ À°€À°\°€ÈäÜ°€œ¤ì(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹½±¤ì‘½Œ¹É•Ğ À°€À°€Ğ°€ÈäÜ°€œ¤ì(€€€ä€ôµ…É¥¸ì((€€€‘½Œ¹Í•Ñ½¹ÑM¥é” Ü¸Ô¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ C5QU1<€ÀÈƒ
+Ü)9%=11=\µU@œ°µ…É¥¸°ä¤ìä€¬ô€ÄÀì(€€€…‘‘Q•áĞ …“©¹¥„ÅÕ”;¼•¥á„1•…Í™É¥…Èœ°ìÍ¥é”è€Äà°‰½±èÑÉÕ”°±¥¹• è€àô¤ìä€¬ô€Øì(€€€…‘‘Q•áĞ ÍÑ„ƒ¤„…“©¹¥„É•½µ•¹‘…‘„Á•±„µ•Ñ½‘½±½¥„9•ÕÉ½M…±•Ì%Á…É„±•…‘Ì¥¹‰½Õ¹¸‘…ÁÑ”½Ì…¹…¥Ì…¼Í•ÔÍ•µ•¹Ñ¼¸œ°ìÍ¥é”è€ÄÀ°½±½ÈèÉ…ä°±¥¹• è€Øô¤ìä€¬ô€ÄÀì((€€€‘½Œ¹Í•Ñ½¹ÑM¥é” Ü¸Ô¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ I=9=I5=9QQ=Lœ°µ…É¥¸°ä¤ìä€¬ô€Üì((€€€½¹ÍĞ…‘I½İÌ€ôl(€€€€€l¬Àœ°€]¡…ÑÍÁÀ€¼%œ°€½¹™¥Éµ…È¥¹Ñ•É•ÍÍ””…‰É¥È½¹Ù•ÉÍ„¸I•ÍÁ½ÍÑ„•´…Ó¤€Ôµ¥¹ÕÑ½Ì¸t°(€€€€€l¬Äœ°€1¥‡Ÿ¼½Ô]¡…ÑÍÁÀœ°€EÕ…±¥™¥…È”…ÁÉ•Í•¹Ñ…ÈÙ…±½È¸¹Ñ•¹‘•È„‘½ÈÁÉ¥¹¥Á…°¸t°(€€€€€l¬Ìœ°€]¡…ÑÍÁÀ½Ô”µµ…¥°œ°€I•…Ñ¥Ù…È½´‘¥™•É•¹¥…°¸¹Ù¥…È…Í”‘¼Í•µ•¹Ñ¼¸t°(€€€€€l¬Üœ°€1¥‡Ÿ¼œ°€¹Ñ•¹‘•È½‰©—Ÿ¼”Ñ•¹Ñ…È™•¡…µ•¹Ñ¼½Ô…•¹‘…µ•¹Ñ¼¸t°(€€€€€l¬ÄÔœ°€]¡…ÑÍÁÀœ°€5…¹Ñ•ÈÉ•±…¥½¹…µ•¹Ñ¼…Ñ¥Ù¼¸½¹Ñ—é‘¼É•±•Ù…¹Ñ”‘¼¹¥¡¼¸t°(€€€€€l¬ÌÀ¬œ°€µµ…¥°€¼½¹Ñ—é‘¼œ°€9ÕÑÉ¥È…Ó¤¼µ½µ•¹Ñ¼‘”½µÁÉ„¸9•İÍ±•ÑÑ•È°…Í•Ì°¹½Ù¥‘…‘•Ì¸t°(€€€tì((€€€€¼¼!•…‘•È(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹½±¤ì(€€€‘½Œ¹É•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ä°€œ¤ì(€€€‘½Œ¹Í•Ñ½¹ÑM¥é” à¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹‘…É¬¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ %œ°µ…É¥¸€¬€Ğ°ä€¬€Ø¤ì(€€€‘½Œ¹Ñ•áĞ 90œ°µ…É¥¸€¬€ÌÀ°ä€¬€Ø¤ì(€€€‘½Œ¹Ñ•áĞ <œ°µ…É¥¸€¬€ÜØ°ä€¬€Ø¤ì(€€€ä€¬ô€ÄÀì((€€€…‘I½İÌ¹™½É…  ¡È°¤¤€ôøì(€€€€€¡•­d ÄÀ¤ì(€€€€€¥˜€¡¤€”€È€ôôô€À¤ì‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬È¤ì‘½Œ¹É•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ä°€œ¤ìô(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” à¸Ô¤ì(€€€€€‘½Œ¹Í•ÑQ•áÑ½±½È¡¤€ôôô€À€ü±¥¡Ğ€èÉ…ä¤ì(€€€€€‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°¤€ôôô€À€ü€‰½±œ€è€¹½Éµ…°œ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡ÉlÁt°µ…É¥¸€¬€Ğ°ä€¬€Ø¤ì(€€€€€‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹É…ä¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€¹½Éµ…°œ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡ÉlÅt°µ…É¥¸€¬€ÌÀ°ä€¬€Ø¤ì(€€€€€½¹ÍĞ…Ñ¥½¹1¥¹•Ì€ô‘½Œ¹ÍÁ±¥ÑQ•áÑQ½M¥é”¡ÉlÉt°½¹Ñ•¹Ñ\€´€àÀ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡…Ñ¥½¹1¥¹•ÍlÁt°µ…É¥¸€¬€ÜØ°ä€¬€Ø¤ì(€€€€€ä€¬ô€ÄÀì(€€€ô¤ì((€€€ä€¬ô€ÄÀì(€€€…‘‘Q•áĞ ŸŠjƒ¾â<I•É„‘”½ÕÉ¼è¼±•…ÅÕ”»¼É•ÍÁ½¹‘•Ô»¼ƒ¤±•…Á•É‘¥‘¼ƒŠPƒ¤±•…ÅÕ”…¥¹‘„»¼É••‰•Ô„µ•¹Í…•´•ÉÑ„°¹¼…¹…°•ÉÑ¼°¹¼µ½µ•¹Ñ¼•ÉÑ¼¸œ°ìÍ¥é”è€ä¸Ô°½±½Èè½±°±¥¹• è€Øô¤ìä€¬ô€àì((€€€€¼¼ƒŠRŠR C€Ôè%9<=5I%0ƒŠRŠR (€€€‘½Œ¹…‘‘A…” ¤ì(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬¤ì‘½Œ¹É•Ğ À°€À°\°€ÈäÜ°€œ¤ì(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹½±¤ì‘½Œ¹É•Ğ À°€À°€Ğ°€ÈäÜ°€œ¤ì(€€€ä€ôµ…É¥¸ì((€€€‘½Œ¹Í•Ñ½¹ÑM¥é” Ü¸Ô¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ C5QU1<€ÀÌƒ
+Ü%9<=5I%0œ°µ…É¥¸°ä¤ìä€¬ô€ÄÀì(€€€…‘‘Q•áĞ ½µ¼„%5Õ‘„¼)½¼‘¼½µ•É¥…°œ°ìÍ¥é”è€Äà°‰½±èÑÉÕ”°±¥¹• è€àô¤ìä€¬ô€Øì(€€€…‘‘Q•áĞ %¹Ñ•±¥Ÿ©¹¥„ÉÑ¥™¥¥…°»¼ƒ¤™¥Ÿ¼¥•¹Óµ™¥„Á…É„¼½µ•É¥…°¸ƒ$Õµ„Ù…¹Ñ…•´½µÁ•Ñ¥Ñ¥Ù„É•…°ÅÕ”•µÁÉ•Í…Ì‘”Ñ½‘½Ì½ÌÑ…µ…¹¡½Ì«„•ÍÓ¼ÕÍ…¹‘¼¸œ°ìÍ¥é”è€ÄÀ°½±½ÈèÉ…ä°±¥¹• è€Øô¤ìä€¬ô€ÄÀì((€€€½¹ÍĞ‰•¹•™¥¥½Ì€ôl(€€€€€ì¥½¸è€ŸŠj„œ°Ğè€Ñ•¹‘¥µ•¹Ñ¼¥µ•‘¥…Ñ¼€ÈĞ¼Üœ°è€I•ÍÁ½ÍÑ„•´Í•Õ¹‘½Ì°ÅÕ…±ÅÕ•È¡½Ë…É¥¼¸<±•…ÅÕ•¹Ñ”»¼•ÍÁ•É„¸œô°(€€€€€ì¥½¸è€ŸÂ~:¼œ°Ğè€EÕ…±¥™¥‡Ÿ¼…ÕÑ½·…Ñ¥„œ°è€%™¥±ÑÉ„±•…‘ÌÁ½ÈÁ•É™¥°…¹Ñ•Ì‘”¡•…È…¼Ñ¥µ”¡Õµ…¹¼¸œô°(€€€€€ì¥½¸è€ŸÂ~N,œ°Ğè€I•¥ÍÑÉ¼…ÕÑ½·…Ñ¥¼¹¼I4œ°è€9•¹¡Õ´±•…Á•É‘¥‘¼Á½È™…±Ñ„‘”…¹½Ñ‡Ÿ¼½Ô™½±±½ÜµÕÀµ…¹Õ…°¸œô°(€€€€€ì¥½¸è€ŸÂ~Nxœ°Ğè€1¥‡ŸÕ•Ì½ÕÑ‰½Õ¹½´%‘”Ù½èœ°è€•¹Ñ•Ì‘”Ù½èÅÕ”ÅÕ…±¥™¥…´”…•¹‘…´•´•Í…±„°Í•´MH¡Õµ…¹¼¸œô°(€€€€€ì¥½¸è€ŸÂ~N(œ°Ğè€I•±…ÓÍÉ¥½Ì”‘¥…»ÍÍÑ¥½Ìœ°è€7¥ÑÉ¥…Ì•´Ñ•µÁ¼É•…°èÑ…á„‘”É•ÍÁ½ÍÑ„°½¹Ù•ÉÏ¼°Á•É‘„Á½È•Ñ…Á„¸œô°(€€€tì((€€€‰•¹•™¥¥½Ì¹™½É…  ¡ˆ°¤¤€ôøì(€€€€€¡•­d ÈØ¤ì(€€€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬È¤ì‘½Œ¹É½Õ¹‘•‘I•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ÈÀ°€Ì°€Ì°€œ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ÄĞ¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹±¥¡Ğ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡ˆ¹¥½¸°µ…É¥¸€¬€Ø°ä€¬€ÄÌ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ÄÀ¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹±¥¡Ğ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡ˆ¹Ğ°µ…É¥¸€¬€ÈÈ°ä€¬€à¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” à¸Ô¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€¹½Éµ…°œ¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹É…ä¤ì(€€€€€‘½Œ¹Ñ•áĞ¡ˆ¹°µ…É¥¸€¬€ÈÈ°ä€¬€ÄÔ¤ì(€€€€€ä€¬ô€ÈĞì(€€€ô¤ì((€€€ä€¬ô€Øì(€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬È¤ì(€€€‘½Œ¹É½Õ¹‘•‘I•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ÌÈ°€Ğ°€Ğ°€œ¤ì(€€€‘½Œ¹Í•ÑÉ…İ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ1¥¹•]¥‘Ñ  À¸Ğ¤ì(€€€‘½Œ¹É½Õ¹‘•‘I•Ğ¡µ…É¥¸°ä°½¹Ñ•¹Ñ\°€ÌÈ°€Ğ°€Ğ°€Lœ¤ì(€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ÄÈ¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹±¥¡Ğ¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ EÕ•È¥µÁ±•µ•¹Ñ…È%¹¼Í•Ô½µ•É¥…°üœ°\€¼€È°ä€¬€ÄÈ°ì…±¥¸è€•¹Ñ•Èœô¤ì(€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ä¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹É…ä¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€¹½Éµ…°œ¤ì(€€€‘½Œ¹Ñ•áĞ ‡„¼‘¥…»ÍÍÑ¥¼É…ÑÕ¥Ñ¼”‘•ÍÕ‰É„ÅÕ…¹Ñ¼Ù½¨•ÍÓ„Á•É‘•¹‘¼¸œ°\€¼€È°ä€¬€ÈÀ°ì…±¥¸è€•¹Ñ•Èœô¤ì(€€€‘½Œ¹Í•Ñ½¹ÑM¥é” ä¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹½±¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€‰½±œ¤ì(€€€‘½Œ¹Ñ•áĞ ‘¥…¹½ÍÑ¥¼¹Ñ•áÍåÍÑ•µÌ¹½´œ°\€¼€È°ä€¬€Èà°ì…±¥¸è€•¹Ñ•Èœô¤ì(€€€ä€¬ô€Ìàì((€€€€¼¼ƒŠRŠR I=C$4Q=LLC%9LƒŠRŠR (€€€½¹ÍĞÑ½Ñ…°€ô‘½Œ¹•Ñ9Õµ‰•É=™A…•Ì ¤ì(€€€™½È€¡±•ĞÁœ€ô€ÄìÁœ€ğôÑ½Ñ…°ìÁœ¬¬¤ì(€€€€€‘½Œ¹Í•ÑA…”¡Áœ¤ì(€€€€€‘½Œ¹Í•Ñ¥±±½±½È ¸¸¹‘…É¬¤ì‘½Œ¹É•Ğ À°€ÈàÔ°\°€ÄÈ°€œ¤ì(€€€€€‘½Œ¹Í•Ñ½¹ÑM¥é” Ü¤ì‘½Œ¹Í•ÑQ•áÑ½±½È ¸¸¹É…ä¤ì‘½Œ¹Í•Ñ½¹Ğ ¡•±Ù•Ñ¥„œ°€¹½Éµ…°œ¤ì(€€€€€‘½Œ¹Ñ•áĞ Q`MåÍÑ•µÌƒ
+Ü9•ÕÉ½M…±•Ì%ƒ
+ÜÑ•áÍåÍÑ•µÌ¹½´ƒ
+Ü9A(€Øà¸ÀÌÈ¸ØÔÄ¼ÀÀÀÄ´ÀÔœ°µ…É¥¸°€ÈäÄ¤ì(€€€€€‘½Œ¹Ñ•áĞ¡Áœ€¬€œ€¼€œ€¬Ñ½Ñ…°°\€´µ…É¥¸°€ÈäÄ°ì…±¥¸è€É¥¡Ğœô¤ì(€€€ô((€€€‘½Œ¹Í…Ù” •‰½½¬µ•ÍÑÉÕÑÕÉ……¼µ½µ•É¥…°µÑ•à¹Á‘˜œ¤ì((€€€m‰Ñ¸Ä°‰Ñ¸Ét¹™½É… ¡ˆ€ôøì(€€€€€¥˜¡ˆ¤ì(€€€€€€€ˆ¹‘¥Í…‰±•€ô™…±Í”ì(€€€€€€€ˆ¹¥¹¹•É!Q50€ô€œñÍÙœİ¥‘Ñ ôˆÄàˆ¡•¥¡ĞôˆÄàˆÙ¥•İ	½àôˆÀ€À€ÈĞ€ÈĞˆ™¥±°ô‰¹½¹”ˆÍÑÉ½­”ô‰ÕÉÉ•¹Ñ½±½ÈˆÍÑÉ½­”µİ¥‘Ñ ôˆÈ¸ÔˆÍÑÉ½­”µ±¥¹•…Àô‰É½Õ¹ˆÍÑÉ½­”µ±¥¹•©½¥¸ô‰É½Õ¹ˆøñÁ…Ñ ô‰4ÈÄ€ÄÕØÑ„È€È€À€À€Ä´È€É Õ„È€È€À€À€Ä´È´ÉØ´Ğˆ¼øñÁ½±å±¥¹”Á½¥¹ÑÌôˆÜ€ÄÀ€ÄÈ€ÄÔ€ÄÜ€ÄÀˆ¼øñ±¥¹”àÄôˆÄÈˆäÄôˆÄÔˆàÈôˆÄÈˆäÈôˆÌˆ¼øğ½ÍÙœø	…¥á…È”µ‰½½¬É…ÑÕ¥Ñ¼œì(€€€€€ô(€€€ô¤ì(€ô((€¥˜€¡İ¥¹‘½Ü¹©ÍÁ‘˜¤ì(€€€•É…É½µ)ÍA ¤ì(€ô•±Í”ì(€€€½¹ÍĞÍÉ¥ÁĞ€ô‘½Õµ•¹Ğ¹É•…Ñ•±•µ•¹Ğ ÍÉ¥ÁĞœ¤ì(€€€ÍÉ¥ÁĞ¹ÍÉŒ€ô€¡ÑÑÁÌè¼½‘¹©Ì¹±½Õ‘™±…É”¹½´½…©…à½±¥‰Ì½©ÍÁ‘˜¼È¸Ô¸Ä½©ÍÁ‘˜¹Õµ¹µ¥¸¹©Ìœì(€€€ÍÉ¥ÁĞ¹½¹±½…€ô•É…É½µ)ÍAì(€€€ÍÉ¥ÁĞ¹½¹•ÉÉ½È€ô€ ¤€ôøì(€€€€€m‰Ñ¸Ä°‰Ñ¸Ét¹™½É… ¡ˆ€ôøì¥˜¡ˆ¥ìˆ¹‘¥Í…‰±•€ô™…±Í”ìˆ¹¥¹¹•É!Q50€ô€ŸŠjƒ¾â<ÉÉ¼…¼…ÉÉ•…È¸Q•¹Ñ”¹½Ù…µ•¹Ñ”¸œìõô¤ì(€€€ôì(€€€‘½Õµ•¹Ğ¹¡•…¹…ÁÁ•¹‘¡¥±¡ÍÉ¥ÁĞ¤ì(€ô)ô(ğ½ÍÉ¥ÁĞø(ğ½‰½‘äø(ğ½¡Ñµ°ø(
