@@ -792,7 +792,7 @@
       <h3 style="font-size:16px;font-weight:700;color:var(--fg);margin-bottom:6px;line-height:1.3;">Estruturação Comercial por Nicho</h3>
       <p style="font-size:13px;color:var(--fg2);margin-bottom:14px;line-height:1.5;">Guia prático para clínicas, seguros, imobiliárias, contabilidade, advocacia e hotéis.</p>
       <a href="/ebook-comercial.html" target="_blank" class="btn-secondary" style="display:inline-block;text-decoration:none;">
-        p5£ Baixar e-book gratuito
+        📥 Baixar e-book gratuito
       </a>
     </div>
 
@@ -864,7 +864,7 @@
       </div>
       <input type="tel" class="call-number-input" id="call-phone" placeholder="(11) 99999-9999" oninput="formatPhone(this)">
       <button class="btn-call-green" id="btn-call" onclick="requestCall()">
-        p5£ Receber ligação agora
+        📞 Receber ligação agora
       </button>
       <div class="call-status" id="call-status"></div>
       <div class="call-notice">
@@ -921,7 +921,7 @@ const NICHE_CONFIG = {
     label: 'Contabilidade',
     agentName: 'Ana — Atendente Contábil IA',
     greeting: 'Olá! Aqui é a Ana do Escritório Contábil Souza & Associados. 📊 Posso te ajudar com alguma questão fiscal, abertura de empresa ou regularização?',
-    prompt: 'Você é Ana, atendente virtual de um escritório de contabilidade chamado Souza & Associados. Atenda com profissionalismo. Pode: tirar dúvidas gerais sobre MEI, Simples Nacional, abertura de empresa, agendar reunião com um contador. Não dá informações fiscais específicas sem dados do cliente. Seja objetivo, 2-3 frases por mensagem. Nunca quebre o personagem.',
+    prompt: 'Você é Ana, atendente virtual de um escritório de contabilidade chamado Souza & Associados. Atenda com profissionalismo. Pode: tirar dúvidas gerais sobre MEI, Simples Nacional, abertura de empresa, agendar reunião com um contador. Não dà informações fiscais específicas sem dados do cliente. Seja objetivo, 2-3 frases por mensagem. Nunca quebre o personagem.',
     callSub: 'Simulação: atendente de escritório contábil'
   },
   advocacia: {
@@ -990,7 +990,7 @@ function toggleChip(btn) {
   const sel = document.querySelectorAll('.chip.selected');
   if (!btn.classList.contains('selected') && sel.length >= 3) return;
   btn.classList.toggle('selected');
-  state.pains: Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent);
+  state.pains = Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent);
 }
 
 function formatPhone(el) {
@@ -1004,7 +1004,7 @@ function formatPhone(el) {
 updateTicket(1500); updateLeads(40);
 
 // ═══════════════════════════════════════════
-//  RESULT CACLCULATION
+//  RESULT CALCULATION
 // ═══════════════════════════════════════════
 async function enviarLeadTECX(dadosLead) {
   try {
