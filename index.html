@@ -1243,6 +1243,7 @@ function baixarDiagnosticoPDF() {
 
   // Carrega jsPDF dinamicamente se ainda não estiver carregado
   function gerarComJsPDF() {
+    try {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
@@ -1323,7 +1324,7 @@ function baixarDiagnosticoPDF() {
     doc.setDrawColor(...gold); doc.setLineWidth(0.4);
     doc.roundedRect(margin, y, contentW, 32, 4, 4, 'S');
     doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
-    doc.text('💸 Perda estimada mensal', margin + 6, y + 10);
+    doc.text('Perda estimada mensal', margin + 6, y + 10);
     doc.setFontSize(24); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
     doc.text(perda, margin + 6, y + 24);
     y += 38;
@@ -1447,7 +1448,12 @@ function baixarDiagnosticoPDF() {
     doc.save('diagnostico-tecx-' + nomeArq + '.pdf');
 
     btn.disabled = false;
-    btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar diagnóstico em PDF';
+    btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar diagn&#243;stico em PDF';
+    } catch(err) {
+      console.error('Erro PDF diagnostico:', err);
+      btn.disabled = false;
+      btn.innerHTML = '&#9888; Erro ao gerar PDF. Tente novamente.';
+    }
   }
 
   if (window.jspdf) {
