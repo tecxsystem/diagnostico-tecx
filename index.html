@@ -681,6 +681,20 @@
         <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" oninput="formatPhone(this)">
       </div>
       <div class="input-group">
+        <label>Empresa</label>
+        <input type="text" id="empresa" placeholder="Nome da sua empresa">
+      </div>
+      <div class="input-group">
+        <label>Tamanho do time comercial</label>
+        <select id="equipe">
+          <option value="">Selecione...</option>
+          <option value="1">Só eu (fundador vendedor)</option>
+          <option value="2-5">2 a 5 pessoas</option>
+          <option value="6-15">6 a 15 pessoas</option>
+          <option value="16+">Mais de 15 pessoas</option>
+        </select>
+      </div>
+      <div class="input-group">
         <label>E-mail (opcional)</label>
         <input type="email" id="email" placeholder="seu@email.com">
       </div>
@@ -761,6 +775,7 @@
     </div>
 
     <div style="height: 20px"></div>
+
     <!-- Download PDF do diagnóstico -->
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;text-align:center">
       <div style="font-size:13px;color:var(--fg2);margin-bottom:12px;line-height:1.5">
@@ -771,7 +786,17 @@
         Baixar diagnóstico em PDF
       </button>
     </div>
-    <a href="https://wa.me/5511999999999?text=Quero+conhecer+a+TECX+Systems" target="_blank" class="btn-primary">
+
+    <div class="ebook-cta" style="background:var(--gold-dim);border:1px solid var(--gold-dim2);border-radius:12px;padding:20px 20px 16px;margin:4px 0 8px;text-align:center;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">📘 Material exclusivo</div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--fg);margin-bottom:6px;line-height:1.3;">Estruturação Comercial por Nicho</h3>
+      <p style="font-size:13px;color:var(--fg2);margin-bottom:14px;line-height:1.5;">Guia prático para clínicas, seguros, imobiliárias, contabilidade, advocacia e hotéis.</p>
+      <a href="/ebook-comercial.html" target="_blank" class="btn-secondary" style="display:inline-block;text-decoration:none;">
+        📥 Baixar e-book gratuito
+      </a>
+    </div>
+
+    <a href="https://wa.me/5511947230590?text=Quero+conhecer+a+TECX+Systems" target="_blank" class="btn-primary">
       Falar com especialista →
     </a>
     <button class="btn-secondary" onclick="goStep(1)">Refazer diagnóstico</button>
@@ -816,7 +841,7 @@
       </div>
       <div class="cta-end" id="cta-end-chat">
         <p>Viu como funciona? A IA da TECX atende 24h, agenda, qualifica e nunca deixa lead escapar.</p>
-        <a href="https://wa.me/5511999999999?text=Quero+implementar+IA+na+minha+empresa" target="_blank" class="btn-primary">Quero na minha empresa →</a>
+        <a href="https://wa.me/5511947230590?text=Quero+implementar+IA+na+minha+empresa" target="_blank" class="btn-primary">Quero na minha empresa →</a>
       </div>
       <div class="wa-input-wrap" id="wa-input-wrap">
         <textarea class="wa-input" id="wa-input" placeholder="Digite uma mensagem..." rows="1"
@@ -896,7 +921,7 @@ const NICHE_CONFIG = {
     label: 'Contabilidade',
     agentName: 'Ana — Atendente Contábil IA',
     greeting: 'Olá! Aqui é a Ana do Escritório Contábil Souza & Associados. 📊 Posso te ajudar com alguma questão fiscal, abertura de empresa ou regularização?',
-    prompt: 'Você é Ana, atendente virtual de um escritório de contabilidade chamado Souza & Associados. Atenda com profissionalismo. Pode: tirar dúvidas gerais sobre MEI, Simples Nacional, abertura de empresa, agendar reunião com um contador. Não dà informações fiscais específicas sem dados do cliente. Seja objetivo, 2-3 frases por mensagem. Nunca quebre o personagem.',
+    prompt: 'Você é Ana, atendente virtual de um escritório de contabilidade chamado Souza & Associados. Atenda com profissionalismo. Pode: tirar dúvidas gerais sobre MEI, Simples Nacional, abertura de empresa, agendar reunião com um contador. Não dá informações fiscais específicas sem dados do cliente. Seja objetivo, 2-3 frases por mensagem. Nunca quebre o personagem.',
     callSub: 'Simulação: atendente de escritório contábil'
   },
   advocacia: {
@@ -909,7 +934,7 @@ const NICHE_CONFIG = {
   hotel: {
     label: 'Hotel / Pousada',
     agentName: 'Ana — Concierge IA',
-    greeting: 'Olá! 🏨 Bem-vindo à Pousada Vista Bela! Sou a Ana, sua concierge virtual. Quer fazer uma reserva ou tem alguma dúvida?',
+    greeting: 'Olá!!🏨 Bem-vindo à Pousada Vista Bela! Sou a Ana, sua concierge virtual. Quer fazer uma reserva ou tem alguma dúvida?',
     prompt: 'Você é Ana, concierge virtual da Pousada Vista Bela, um hotel boutique charmoso. Atenda com calor e hospitalidade. Pode: verificar disponibilidade (perguntar datas e nº de hóspedes), informar diárias (a partir de R$ 280/noite), descrever estrutura (piscina, café da manhã incluso, estacionamento), fazer reserva coletando dados. Seja natural e acolhedora, 2-3 frases. Nunca quebre o personagem.',
     callSub: 'Simulação: concierge de hotel'
   }
@@ -981,9 +1006,27 @@ updateTicket(1500); updateLeads(40);
 // ═══════════════════════════════════════════
 //  RESULT CALCULATION
 // ═══════════════════════════════════════════
+async function enviarLeadTECX(dadosLead) {
+  try {
+    // Envia para a Edge function server-side (credenciais nunca expostas no client)
+    const resp = await fetch('/api/submit-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dadosLead)
+    });
+    const data = await resp.json().catch(() => ({}));
+    // Falha silenciosa — não bloqueia o diagnóstico
+    console.log('[TECX] Lead enviado:', resp.status, data.lead_id || '');
+  } catch (e) {
+    console.warn('[TECX] Falha ao enviar lead:', e.message);
+  }
+}
+
 function calcResult() {
   state.nome = document.getElementById('nome').value.trim();
   state.whatsapp = document.getElementById('whatsapp').value.trim();
+  state.empresa = (document.getElementById('empresa')?.value || '').trim();
+  state.equipe = document.getElementById('equipe')?.value || '';
   if (!state.nome || !state.whatsapp) {
     alert('Preencha seu nome e WhatsApp para ver o diagnóstico.');
     return;
@@ -996,7 +1039,7 @@ function calcResult() {
   const mqlRate = 0.60;
   const mql = Math.round(leads * mqlRate);
 
-  // SQL: MQLs que passam pela qualificação e ficam prontos para venda (~40–50% do MQL)
+  // SQL: MQLs que passam pela qualificação e ficam prontos para venda (~40���50% do MQL)
   const sqlRate = 0.45;
   const sql = Math.round(mql * sqlRate);
 
@@ -1050,6 +1093,19 @@ function calcResult() {
   document.getElementById('res-followup').textContent = fmt(perdaFollowup);
   document.getElementById('res-custo').textContent = fmt(custoManual);
   document.getElementById('res-recuperacao').textContent = fmt(recuperacao);
+
+  // Enviar lead para o CRM da TECX (em background, não bloqueia UI)
+  enviarLeadTECX({
+    nome: state.nome,
+    whatsapp: state.whatsapp,
+    email: (document.getElementById('email')?.value || '').trim(),
+    empresa: state.empresa,
+    equipe: state.equipe,
+    nicho: state.nicheLabel || state.niche,
+    perdaEstimada: fmt(totalPerda),
+    leadsMes: leads,
+    ticketMedio: ticket
+  });
 
   goStep(5);
 }
@@ -1178,6 +1234,237 @@ async function sendMessage() {
 }
 
 // ═══════════════════════════════════════════
+//  DOWNLOAD PDF DO DIAGNÓSTICO
+// ═══════════════════════════════════════════
+function baixarDiagnosticoPDF() {
+  const btn = document.getElementById('btn-download-pdf');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Gerando PDF...';
+
+  // Carrega jsPDF dinamicamente se ainda não estiver carregado
+  function gerarComJsPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    const W = 210;
+    const margin = 18;
+    const contentW = W - margin * 2;
+    let y = 0;
+
+    const gold   = [200, 164, 74];
+    const dark   = [10, 10, 15];
+    const dark2  = [18, 18, 26];
+    const gray   = [152, 152, 184];
+    const light  = [240, 240, 248];
+
+    // Dados do resultado
+    const perda       = document.getElementById('res-perda')?.textContent || '—';
+    const leads       = document.getElementById('res-leads')?.textContent || '—';
+    const mql         = document.getElementById('res-mql')?.textContent   || '—';
+    const sql         = document.getElementById('res-sql')?.textContent   || '—';
+    const cpl         = document.getElementById('res-cpl')?.textContent   || '—';
+    const demora      = document.getElementById('res-demora')?.textContent || '—';
+    const followup    = document.getElementById('res-followup')?.textContent || '—';
+    const custo       = document.getElementById('res-custo')?.textContent || '—';
+    const recuperacao = document.getElementById('res-recuperacao')?.textContent || '—';
+    const nome        = (document.getElementById('nome')?.value || 'Lead').trim();
+    const nicho       = state?.nicheLabel || 'Negócio';
+
+    function checkY(needed) {
+      if (y + needed > 280) { doc.addPage(); y = margin; }
+    }
+
+    function addText(text, opts = {}) {
+      const { size = 10, color = light, bold = false, align = 'left', maxW = contentW, lineH = 6 } = opts;
+      doc.setFontSize(size);
+      doc.setTextColor(...color);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      const lines = doc.splitTextToSize(text, maxW);
+      checkY(lines.length * lineH + 2);
+      doc.text(lines, align === 'center' ? W / 2 : margin, y, { align });
+      y += lines.length * lineH;
+    }
+
+    // ── CAPA ──
+    doc.setFillColor(...dark);
+    doc.rect(0, 0, W, 297, 'F');
+    doc.setFillColor(...gold);
+    doc.rect(0, 0, 4, 297, 'F');
+
+    y = 55;
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('DIAGNÓSTICO COMERCIAL — TECX SYSTEMS', margin, y);
+    y += 14;
+    doc.setFontSize(26); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+    const titleLines = doc.splitTextToSize('Diagnóstico Comercial', contentW);
+    doc.text(titleLines, margin, y);
+    y += titleLines.length * 10;
+    doc.setFontSize(16); doc.setTextColor(...gold);
+    doc.text(nicho, margin, y);
+    y += 14;
+    doc.setFontSize(10); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+    doc.text('Preparado para: ' + nome, margin, y);
+    y += 7;
+    const hoje = new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+    doc.text('Data: ' + hoje, margin, y);
+
+    // ── RESULTADO PRINCIPAL ──
+    doc.addPage();
+    doc.setFillColor(...dark); doc.rect(0, 0, W, 297, 'F');
+    y = margin;
+
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('RESULTADO DO DIAGNÓSTICO', margin, y);
+    y += 10;
+
+    // Hero perda
+    doc.setFillColor(...dark2);
+    doc.roundedRect(margin, y, contentW, 32, 4, 4, 'F');
+    doc.setDrawColor(...gold); doc.setLineWidth(0.4);
+    doc.roundedRect(margin, y, contentW, 32, 4, 4, 'S');
+    doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+    doc.text('💸 Perda estimada mensal', margin + 6, y + 10);
+    doc.setFontSize(24); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+    doc.text(perda, margin + 6, y + 24);
+    y += 38;
+
+    // Métricas
+    const metricas = [
+      { label: 'Leads/mês', val: leads },
+      { label: 'MQL estimado', val: mql },
+      { label: 'SQL estimado', val: sql }
+    ];
+    const mW = (contentW - 8) / 3;
+    metricas.forEach((m, i) => {
+      const mx = margin + i * (mW + 4);
+      doc.setFillColor(...dark2); doc.roundedRect(mx, y, mW, 22, 3, 3, 'F');
+      doc.setFontSize(7.5); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+      doc.text(m.label, mx + 4, y + 7);
+      doc.setFontSize(14); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+      doc.text(m.val, mx + 4, y + 17);
+    });
+    y += 28;
+
+    // Breakdown
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('DETALHAMENTO', margin, y);
+    y += 7;
+
+    const rows = [
+      { label: 'Custo estimado por lead perdido', val: cpl, gold: true },
+      { label: 'Leads perdidos por demora no atendimento', val: demora },
+      { label: 'Oportunidades sem follow-up', val: followup },
+      { label: 'Custo de operação manual evitável', val: custo },
+      { label: 'Potencial de recuperação com IA', val: recuperacao, gold: true }
+    ];
+    rows.forEach((r, i) => {
+      checkY(10);
+      if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y, contentW, 9, 'F'); }
+      doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+      doc.text(r.label, margin + 4, y + 6);
+      doc.setFontSize(9); doc.setTextColor(r.gold ? gold : light); doc.setFont('helvetica', 'bold');
+      doc.text(r.val, W - margin - 4, y + 6, { align: 'right' });
+      y += 10;
+    });
+
+    y += 10;
+    // CTA
+    checkY(36);
+    doc.setFillColor(...dark2); doc.roundedRect(margin, y, contentW, 32, 4, 4, 'F');
+    doc.setDrawColor(...gold); doc.setLineWidth(0.4); doc.roundedRect(margin, y, contentW, 32, 4, 4, 'S');
+    doc.setFontSize(12); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+    doc.text('Pronto para recuperar essas receitas?', W / 2, y + 12, { align: 'center' });
+    doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+    doc.text('Acesse e faça uma simulação ao vivo com a IA da TECX.', W / 2, y + 20, { align: 'center' });
+    doc.setFontSize(9); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('diagnostico.tecxsystems.com', W / 2, y + 28, { align: 'center' });
+    y += 38;
+
+    // ── GUIA: ESTRUTURAÇÃO COMERCIAL POR NICHO ──
+    doc.addPage();
+    doc.setFillColor(...dark); doc.rect(0, 0, W, 297, 'F');
+    y = margin;
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('GUIA INCLUÍDO — E-BOOK TECX SYSTEMS', margin, y);
+    y += 10;
+    addText('Estruturação Comercial por Nicho', { size: 18, bold: true, lineH: 8 });
+    y += 4;
+    addText('Os 3 pilares de qualquer comercial eficiente, independente do segmento:', { size: 10, color: gray, lineH: 6 });
+    y += 6;
+
+    const pilares = [
+      { n: '01', t: 'Captação qualificada', d: 'Canal certo, mensagem certa, para a pessoa certa. O primeiro filtro salva o tempo do time.' },
+      { n: '02', t: 'Cadência de ativação', d: 'A cadência define se o lead vai converter ou esfriar. A maioria das vendas fecha entre o 4º e o 7º contato.' },
+      { n: '03', t: 'Fechamento e retenção', d: 'Clientes retidos custam 5x menos que novos leads. O comercial não termina na assinatura.' }
+    ];
+    pilares.forEach(p => {
+      checkY(26);
+      doc.setFillColor(...dark2); doc.roundedRect(margin, y, contentW, 22, 3, 3, 'F');
+      doc.setFontSize(16); doc.setTextColor(200, 164, 74); doc.setFont('helvetica', 'bold');
+      doc.text(p.n, margin + 5, y + 14);
+      doc.setFontSize(10); doc.setTextColor(...light); doc.setFont('helvetica', 'bold');
+      doc.text(p.t, margin + 20, y + 9);
+      doc.setFontSize(8.5); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+      const dl = doc.splitTextToSize(p.d, contentW - 24);
+      doc.text(dl.slice(0, 2), margin + 20, y + 16);
+      y += 26;
+    });
+
+    y += 6;
+    doc.setFontSize(7.5); doc.setTextColor(...gold); doc.setFont('helvetica', 'bold');
+    doc.text('CADÊNCIA DE FOLLOW-UP RECOMENDADA', margin, y);
+    y += 7;
+    const cadRows = [
+      ['D+0', 'WhatsApp / IA', 'Confirmar interesse e abrir conversa'],
+      ['D+1', 'Ligação ou WhatsApp', 'Qualificar e apresentar valor'],
+      ['D+3', 'WhatsApp ou e-mail', 'Reativar com diferencial'],
+      ['D+7', 'Ligação', 'Entender objeção e tentar fechamento'],
+      ['D+15', 'WhatsApp', 'Manter relacionamento ativo'],
+      ['D+30+', 'E-mail / conteúdo', 'Nutrir até o momento de compra']
+    ];
+    cadRows.forEach((r, i) => {
+      checkY(9);
+      if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y, contentW, 8, 'F'); }
+      doc.setFontSize(8.5); doc.setTextColor(i === 0 ? light : gray); doc.setFont('helvetica', i === 0 ? 'bold' : 'normal');
+      doc.text(r[0], margin + 3, y + 5.5);
+      doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+      doc.text(r[1], margin + 30, y + 5.5);
+      doc.text(r[2], margin + 76, y + 5.5);
+      y += 9;
+    });
+
+    // Rodapé em todas as páginas
+    const total = doc.getNumberOfPages();
+    for (let pg = 1; pg <= total; pg++) {
+      doc.setPage(pg);
+      doc.setFillColor(...dark); doc.rect(0, 285, W, 12, 'F');
+      doc.setFontSize(7); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
+      doc.text('TECX Systems · NeuroSales IA · tecxsystems.com · CNPJ 68.032.651/0001-05', margin, 291);
+      doc.text(pg + ' / ' + total, W - margin, 291, { align: 'right' });
+    }
+
+    const nomeArq = nome.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || 'lead';
+    doc.save('diagnostico-tecx-' + nomeArq + '.pdf');
+
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar diagnóstico em PDF';
+  }
+
+  if (window.jspdf) {
+    gerarComJsPDF();
+  } else {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    script.onload = gerarComJsPDF;
+    script.onerror = () => {
+      btn.disabled = false;
+      btn.innerHTML = '⚠️ Erro ao carregar. Tente novamente.';
+    };
+    document.head.appendChild(script);
+  }
+}
+
+// ═══════════════════════════════════════════
 //  CLICK-TO-CALL
 // ═══════════════════════════════════════════
 async function requestCall() {
@@ -1213,91 +1500,6 @@ async function requestCall() {
     status.textContent = '⚠️ Não foi possível iniciar a ligação agora. Entre em contato via WhatsApp para agendar uma demonstração ao vivo.';
     status.classList.add('show', 'error');
   }
-}
-
-function baixarDiagnosticoPDF() {
-  const btn = document.getElementById('btn-download-pdf');
-  if (btn) { btn.textContent = 'Gerando PDF...'; btn.disabled = true; }
-  const nome = (document.getElementById('nome') || {}).value || 'Lead';
-  const nicho = (window.state && state.nicheLabel) ? state.nicheLabel : '';
-  const vals = {
-    perda: (document.getElementById('res-perda') || {}).textContent || '-',
-    leads: (document.getElementById('res-leads') || {}).textContent || '-',
-    mql: (document.getElementById('res-mql') || {}).textContent || '-',
-    sql: (document.getElementById('res-sql') || {}).textContent || '-',
-    cpl: (document.getElementById('res-cpl') || {}).textContent || '-',
-    demora: (document.getElementById('res-demora') || {}).textContent || '-',
-    followup: (document.getElementById('res-followup') || {}).textContent || '-',
-    custo: (document.getElementById('res-custo') || {}).textContent || '-',
-    recuperacao: (document.getElementById('res-recuperacao') || {}).textContent || '-',
-  };
-  if (window.jspdf) { _gerarPDF(nome, nicho, vals, btn); return; }
-  const s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-  s.onload = () => _gerarPDF(nome, nicho, vals, btn);
-  s.onerror = () => { if (btn) { btn.textContent = 'Baixar diagnóstico em PDF'; btn.disabled = false; } alert('Erro ao carregar biblioteca PDF.'); };
-  document.head.appendChild(s);
-}
-function _gerarPDF(nome, nicho, vals, btn) {
-  try {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-    const W = 210, H = 297;
-    doc.setFillColor(14, 17, 20); doc.rect(0, 0, W, H, 'F');
-    doc.setDrawColor(200, 164, 74); doc.setLineWidth(0.5); doc.line(0, 2, W, 2);
-    doc.setTextColor(200, 164, 74); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
-    doc.text('TECX SYSTEMS', W/2, 30, {align:'center'});
-    doc.setTextColor(255,255,255); doc.setFontSize(26);
-    doc.text('DIAGNÓSTICO', W/2, 55, {align:'center'});
-    doc.setFontSize(18); doc.setTextColor(200,164,74);
-    doc.text('COMERCIAL', W/2, 68, {align:'center'});
-    if (nicho) { doc.setFontSize(12); doc.setTextColor(180,180,180); doc.text('Nicho: '+nicho, W/2, 85, {align:'center'}); }
-    doc.setFontSize(13); doc.setTextColor(255,255,255); doc.text(nome, W/2, 100, {align:'center'});
-    doc.addPage();
-    doc.setFillColor(14,17,20); doc.rect(0,0,W,H,'F');
-    doc.setTextColor(200,164,74); doc.setFontSize(14); doc.setFont('helvetica','bold');
-    doc.text('RESULTADOS DO DIAGNÓSTICO', 20, 25);
-    doc.setDrawColor(200,164,74); doc.setLineWidth(0.3); doc.line(20,29,W-20,29);
-    const items = [
-      ['Receita perdida/mês',vals.perda],['Leads/mês',vals.leads],
-      ['MQL',vals.mql],['SQL',vals.sql],['CPL',vals.cpl],
-      ['Tempo de resposta',vals.demora],['Follow-ups',vals.followup],
-      ['Custo prospecção',vals.custo],['Potencial recuperação',vals.recuperacao]
-    ];
-    let y=45;
-    items.forEach(([label,value],i)=>{
-      doc.setFillColor(i%2===0?20:25,i%2===0?24:29,i%2===0?28:34);
-      doc.rect(18,y-5,W-36,12,'F');
-      doc.setTextColor(160,160,160); doc.setFontSize(9); doc.setFont('helvetica','normal');
-      doc.text(label,24,y+2);
-      doc.setTextColor(200,164,74); doc.setFontSize(11); doc.setFont('helvetica','bold');
-      doc.text(String(value),W-24,y+2,{align:'right'}); y+=14;
-    });
-    doc.addPage();
-    doc.setFillColor(14,17,20); doc.rect(0,0,W,H,'F');
-    doc.setTextColor(200,164,74); doc.setFontSize(14); doc.setFont('helvetica','bold');
-    doc.text('PRÓXIMOS PASSOS', 20, 25);
-    doc.setDrawColor(200,164,74); doc.line(20,29,W-20,29);
-    const steps=[
-      ['1. SDR dedicado','Resposta em até 5 minutos após o lead chegar.'],
-      ['2. Script BANT','Budget, Authority, Need, Timeline para qualificação rápida.'],
-      ['3. Follow-up automatizado','Sequências de e-mail e WhatsApp para leads sem resposta.'],
-      ['4. CRM','Registre interações e defina etapas claras no pipeline.'],
-      ['5. Métricas semanais','Revise conversões e ajuste abordagem por nicho.'],
-    ];
-    let sy=45;
-    steps.forEach(([title,desc])=>{
-      doc.setTextColor(200,164,74); doc.setFontSize(11); doc.setFont('helvetica','bold');
-      doc.text(title,20,sy); sy+=7;
-      doc.setTextColor(200,200,200); doc.setFontSize(9); doc.setFont('helvetica','normal');
-      const lines=doc.splitTextToSize(desc,W-40);
-      doc.text(lines,20,sy); sy+=lines.length*5+10;
-    });
-    doc.setTextColor(100,100,100); doc.setFontSize(8);
-    doc.text('tecxsystems.com | '+new Date().toLocaleDateString('pt-BR'),W/2,H-10,{align:'center'});
-    doc.save('diagnostico-tecx-'+nome.toLowerCase().replace(/\s+/g,'-')+'.pdf');
-  } catch(e) { alert('Erro: '+e.message); }
-  finally { if(btn){btn.textContent='Baixar diagnóstico em PDF';btn.disabled=false;} }
 }
 </script>
 </body>
