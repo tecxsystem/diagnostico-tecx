@@ -41,6 +41,7 @@ export default async function handler(req) {
     const phoneNumberId = process.env.VAPI_PHONE_NUMBER_ID;
 
     if (!vapiKey || !phoneNumberId) {
+      // Modo demo — retorna sucesso sem ligar de verdade
       console.log(`[Demo] Call to ${e164}, niche: ${niche}, nome: ${nome}`);
       return new Response(JSON.stringify({
         success: true,
@@ -53,6 +54,7 @@ export default async function handler(req) {
       });
     }
 
+    // Disparar ligação via Vapi.ai
     const vapiBody = {
       assistantId: VAPI_ASSISTANT_ID,
       phoneNumberId,
@@ -60,6 +62,7 @@ export default async function handler(req) {
         number: e164,
         name: nome || undefined,
       },
+      // Metadados passados ao assistente via variáveis de contexto
       assistantOverrides: {
         variableValues: {
           niche: niche || '',
