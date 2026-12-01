@@ -1363,7 +1363,7 @@ function baixarDiagnosticoPDF() {
       if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y, contentW, 9, 'F'); }
       doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
       doc.text(r.label, margin + 4, y + 6);
-      doc.setFontSize(9); doc.setTextColor(r.gold ? gold : light); doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9); doc.setTextColor(...(r.gold ? gold : light)); doc.setFont('helvetica', 'bold');
       doc.text(r.val, W - margin - 4, y + 6, { align: 'right' });
       y += 10;
     });
