@@ -1426,7 +1426,7 @@ function baixarDiagnosticoPDF() {
     cadRows.forEach((r, i) => {
       checkY(9);
       if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y, contentW, 8, 'F'); }
-      doc.setFontSize(8.5); doc.setTextColor(i === 0 ? light : gray); doc.setFont('helvetica', i === 0 ? 'bold' : 'normal');
+      doc.setFontSize(8.5); doc.setTextColor(...(i === 0 ? light : gray)); doc.setFont('helvetica', i === 0 ? 'bold' : 'normal');
       doc.text(r[0], margin + 3, y + 5.5);
       doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
       doc.text(r[1], margin + 30, y + 5.5);
