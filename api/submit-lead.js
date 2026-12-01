@@ -120,19 +120,22 @@ export default async function handler(req) {
         const phoneIntl = phone.startsWith('55') ? phone : '55' + phone;
 
         // 2c. Criar lead
+        // Passa dados do diagnóstico como notes (custom_fields não configurados no CRM)
+        const notesLines = [
+          `Origem: diagnostico.tecxsystems.com`,
+          empresa     ? `Empresa: ${empresa}`              : null,
+          equipe      ? `Equipe: ${equipe} pessoas`        : null,
+          nicho       ? `Nicho: ${nicho}`                  : null,
+          perdaEstimada ? `Perda estimada: ${perdaEstimada}` : null,
+          leadsMes    ? `Leads/mês: ${leadsMes}`           : null,
+          ticketMedio ? `Ticket médio: R$ ${ticketMedio}`  : null,
+        ].filter(Boolean).join('\n');
+
         const leadPayload = {
           name: nome,
           phone: phoneIntl,
           source: 'diagnostico-tecx',
-          custom_fields: {
-            empresa: empresa || '',
-            equipe: equipe || '',
-            nicho: nicho || '',
-            perda_estimada: perdaEstimada || '',
-            leads_mes: String(leadsMes || ''),
-            ticket_medio: String(ticketMedio || ''),
-            origem: 'diagnostico.tecxsystems.com'
-          }
+          notes: notesLines
         };
         if (email) leadPayload.email = email;
 
