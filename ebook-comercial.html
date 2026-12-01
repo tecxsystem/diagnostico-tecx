@@ -581,7 +581,7 @@ function gerarEbook() {
       checkY(10);
       if (i % 2 === 0) { doc.setFillColor(...dark2); doc.rect(margin, y, contentW, 9, 'F'); }
       doc.setFontSize(8.5);
-      doc.setTextColor(i === 0 ? light : gray);
+      doc.setTextColor(...(i === 0 ? light : gray));
       doc.setFont('helvetica', i === 0 ? 'bold' : 'normal');
       doc.text(r[0], margin + 4, y + 6);
       doc.setTextColor(...gray); doc.setFont('helvetica', 'normal');
