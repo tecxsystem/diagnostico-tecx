@@ -1,20 +1,33 @@
-// Edge function: recebe dados do lead do diagnóstico e envia para o CRM TECX
-// As credenciais ficam aqui (server-side), nunca expostas no client
+// api/submit-lead.js — Vercel Edge Function
+// Recebe lead do diagnóstico, salva no Supabase E cria lead no omni CRM
+// Credenciais ficam APENAS server-side via env vars — nunca no client
 
 export const config = { runtime: 'edge' };
 
-const CRM_AUTH_URL = 'https://omni.tecxsystems.com/w/v2/auth/token';
-const CRM_LEADS_URL = 'https://omni.tecxsystems.com/w/v2/leads';
-const CLIENT_ID = process.env.CRM_CLIENT_ID;
-const CLIENT_SECRET = process.env.CRM_CLIENT_SECRET;
+// ── Env vars necessárias no Vercel ──
+// SUPABASE_URL              = https://xxxx.supabase.co
+// SUPABASE_SERVICE_ROLE_KEY = service_role key (não a anon)
+// CRM_CLIENT_ID             = client_id da API do omni
+// CRM_CLIENT_SECRET         = client_secret da API do omni
+
+const SUPABASE_URL    = process.env.SUPABASE_URL;
+const SUPABASE_KEY    = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const CRM_AUTH_URL    = 'https://omni.tecxsystems.com/w/v2/auth/token';
+const CRM_LEADS_URL   = 'https://omni.tecxsystems.com/w/v2/leads';
+const CRM_CLIENT_ID   = process.env.CRM_CLIENT_ID;
+const CRM_CLIENT_SECRET = process.env.CRM_CLIENT_SECRET;
+
+function corsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': 'https://diagnostico.tecxsystems.com',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  };
+}
 
 export default async function handler(req) {
-  // Responder OPTIONS para CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response(null, {
-      status: 204,
-      headers: corsHeaders()
-    });
+    return new Response(null, { status: 204, headers: corsHeaders() });
   }
 
   if (req.method !== 'POST') {
@@ -24,9 +37,9 @@ export default async function handler(req) {
     });
   }
 
-  let dadosLead;
+  let body;
   try {
-    dadosLead = await req.json();
+    body = await req.json();
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
       status: 400,
@@ -34,94 +47,117 @@ export default async function handler(req) {
     });
   }
 
-  // Validação mínima
-  if (!dadosLead.nome || !dadosLead.whatsapp) {
+  const { nome, whatsapp, email, empresa, equipe, nicho, perdaEstimada, leadsMes, ticketMedio } = body;
+
+  if (!nome || !whatsapp) {
     return new Response(JSON.stringify({ error: 'nome e whatsapp são obrigatórios' }), {
       status: 400,
       headers: { ...corsHeaders(), 'Content-Type': 'application/json' }
     });
   }
 
-  try {
-    // 1. Autenticar na API CRM
-    const authResp = await fetch(CRM_AUTH_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        client_id: CLIENT_ID,
-        client_secret: CLIENT_SECRET
-      })
-    });
+  const timestamp = new Date().toISOString();
+  const results = { supabase: null, crm: null };
 
-    if (!authResp.ok) {
-      const errText = await authResp.text();
-      console.error('[TECX] Falha auth CRM:', authResp.status, errText);
-      return new Response(JSON.stringify({ error: 'CRM auth failed', status: authResp.status }), {
-        status: 502,
-        headers: { ...corsHeaders(), 'Content-Type': 'application/json' }
+  // ══════════════════════════════════════════════
+  // 1. SALVAR NO SUPABASE
+  // ══════════════════════════════════════════════
+  if (SUPABASE_URL && SUPABASE_KEY) {
+    try {
+      const sbResp = await fetch(`${SUPABASE_URL}/rest/v1/diagnostico_leads`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify({
+          nome,
+          whatsapp,
+          email: email || null,
+          empresa: empresa || null,
+          equipe: equipe || null,
+          nicho: nicho || null,
+          perda_estimada: perdaEstimada || null,
+          leads_mes: leadsMes ? Number(leadsMes) : null,
+          ticket_medio: ticketMedio ? Number(ticketMedio) : null,
+          fonte: 'diagnostico-tecx',
+          created_at: timestamp
+        })
       });
+      const sbData = await sbResp.json().catch(() => ({}));
+      const lead_id = Array.isArray(sbData) ? sbData[0]?.id : sbData?.id;
+      results.supabase = { status: sbResp.status, lead_id };
+      console.log('[TECX] Supabase:', sbResp.status, lead_id);
+    } catch (e) {
+      results.supabase = { error: e.message };
+      console.warn('[TECX] Supabase erro:', e.message);
     }
-
-    const { access_token } = await authResp.json();
-
-    // 2. Normalizar telefone para formato internacional
-    const phone = dadosLead.whatsapp.replace(/\D/g, '');
-    const phoneIntl = phone.startsWith('55') ? phone : '55' + phone;
-
-    // 3. Criar lead no CRM
-    const leadPayload = {
-      name: dadosLead.nome,
-      phone: phoneIntl,
-      source: 'diagnostico-tecx',
-      custom_fields: {
-        empresa: dadosLead.empresa || '',
-        equipe: dadosLead.equipe || '',
-        nicho: dadosLead.nicho || '',
-        perda_estimada: dadosLead.perdaEstimada || '',
-        leads_mes: String(dadosLead.leadsMes || ''),
-        ticket_medio: String(dadosLead.ticketMedio || ''),
-        origem: 'diagnostico.tecxsystems.com'
-      }
-    };
-
-    if (dadosLead.email) {
-      leadPayload.email = dadosLead.email;
-    }
-
-    const leadResp = await fetch(CRM_LEADS_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${access_token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(leadPayload)
-    });
-
-    const leadData = await leadResp.json().catch(() => ({}));
-    console.log('[TECX] Lead criado:', leadResp.status, leadData?.lead?.id || '');
-
-    return new Response(JSON.stringify({
-      ok: leadResp.ok,
-      lead_id: leadData?.lead?.id || null,
-      status: leadResp.status
-    }), {
-      status: leadResp.ok ? 200 : 502,
-      headers: { ...corsHeaders(), 'Content-Type': 'application/json' }
-    });
-
-  } catch (err) {
-    console.error('[TECX] Erro ao enviar lead:', err.message);
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { ...corsHeaders(), 'Content-Type': 'application/json' }
-    });
   }
-}
 
-function corsHeaders() {
-  return {
-    'Access-Control-Allow-Origin': 'https://diagnostico.tecxsystems.com',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type'
-  };
+  // ══════════════════════════════════════════════
+  // 2. CRIAR LEAD NO OMNI CRM (via OAuth)
+  // ══════════════════════════════════════════════
+  if (CRM_CLIENT_ID && CRM_CLIENT_SECRET) {
+    try {
+      // 2a. Autenticar
+      const authResp = await fetch(CRM_AUTH_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client_id: CRM_CLIENT_ID, client_secret: CRM_CLIENT_SECRET })
+      });
+
+      if (!authResp.ok) {
+        const errText = await authResp.text();
+        console.error('[TECX] CRM auth falhou:', authResp.status, errText);
+        results.crm = { error: `auth ${authResp.status}` };
+      } else {
+        const { access_token } = await authResp.json();
+
+        // 2b. Normalizar telefone → E.164 sem o +
+        const phone = whatsapp.replace(/\D/g, '');
+        const phoneIntl = phone.startsWith('55') ? phone : '55' + phone;
+
+        // 2c. Criar lead
+        const leadPayload = {
+          name: nome,
+          phone: phoneIntl,
+          source: 'diagnostico-tecx',
+          custom_fields: {
+            empresa: empresa || '',
+            equipe: equipe || '',
+            nicho: nicho || '',
+            perda_estimada: perdaEstimada || '',
+            leads_mes: String(leadsMes || ''),
+            ticket_medio: String(ticketMedio || ''),
+            origem: 'diagnostico.tecxsystems.com'
+          }
+        };
+        if (email) leadPayload.email = email;
+
+        const leadResp = await fetch(CRM_LEADS_URL, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${access_token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(leadPayload)
+        });
+        const leadData = await leadResp.json().catch(() => ({}));
+        const crm_lead_id = leadData?.lead?.id || leadData?.id || null;
+        results.crm = { status: leadResp.status, lead_id: crm_lead_id };
+        console.log('[TECX] CRM lead criado:', leadResp.status, crm_lead_id);
+      }
+    } catch (e) {
+      results.crm = { error: e.message };
+      console.warn('[TECX] CRM erro:', e.message);
+    }
+  }
+
+  const lead_id = results.supabase?.lead_id || results.crm?.lead_id || null;
+  return new Response(JSON.stringify({ ok: true, lead_id, results }), {
+    status: 200,
+    headers: { ...corsHeaders(), 'Content-Type': 'application/json' }
+  });
 }
