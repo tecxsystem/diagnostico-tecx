@@ -11,7 +11,7 @@ create table if not exists public.diagnostico_leads (
   empresa         text,
   equipe          text,
   nicho           text,
-  perda_estimada  text,
+  perda_ehstimada  text,
   leads_mes       int,
   ticket_medio    int,
   fonte           text default 'diagnostico-tecx'
@@ -29,6 +29,10 @@ alter table public.diagnostico_leads enable row level security;
 -- A Edge Function usa service_role key que bypassa RLS automaticamente
 create policy "sem acesso publico" on public.diagnostico_leads
   for all using (false);
+
+-- Permissões explícitas para service_role (necessário mesmo com RLS habilitado)
+-- service_role bypassa RLS mas ainda precisa de GRANT de tabela
+grant all on public.diagnostico_leads to service_role;
 
 -- Comentários para documentação
 comment on table public.diagnostico_leads is 'Leads capturados via formulário de diagnóstico em diagnostico.tecxsystems.com';
